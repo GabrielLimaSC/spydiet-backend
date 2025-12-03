@@ -30,14 +30,6 @@ O SpyDiet permite que usuários:
 - **Food**: Alimentos com informações nutricionais por 100g
 - **FoodLog**: Registros de consumo de alimentos
 
-### Relacionamentos
-
-- User 1:N DietPlan
-- DietPlan 1:N MealTemplate
-- MealTemplate 1:N FoodLog
-- Food 1:N FoodLog
-- User 1:N FoodLog
-
 ## 🚀 Como Executar
 
 ### Pré-requisitos

@@ -1,80 +1,38 @@
-# 🍽️ SpyDiet - Backend
+# SpyDiet — Backend
 
-Backend do aplicativo SpyDiet para controle de dieta e registro de macronutrientes.
+Backend for a diet-tracking app: users set macro/calorie targets in a diet plan, log food intake
+against a food database, and track progress toward those targets.
 
-## 📋 Sobre o Projeto
+## Stack
 
-O SpyDiet permite que usuários:
-- Criem planos de dieta personalizados com metas de macros
-- Definam refeições (templates) para cada plano
-- Cadastrem alimentos com informações nutricionais
-- Registrem o consumo diário de alimentos
-- Acompanhem automaticamente o progresso das metas
+Java 25, Spring Boot 3, Spring Data JPA, PostgreSQL 16, Lombok, Maven.
 
-## 🛠️ Tecnologias
+## Implementation notes
 
-- **Java 25** (OpenJDK 25.0.1)
-- **Spring Boot 3.x**
-- **Spring Data JPA**
-- **PostgreSQL 16**
-- **Lombok**
-- **Maven**
+- Data model: `User`, `DietPlan` (macro/calorie targets, owned by a user), `MealTemplate`
+  (reusable meal definitions), `Food` (nutrition per 100g), `FoodLog` (a logged intake entry).
+- Currently only the model and repository layers exist — there is no service or controller layer
+  yet, so **there is no REST API to call**. `TestDataRunner` is a `CommandLineRunner` that seeds a
+  test user/foods/diet plan and exercises the repositories on every application start, printing
+  results to the console; it's a manual smoke test, not part of the intended runtime behavior.
 
-## 📦 Modelo de Dados
+## How to run
 
-### Entidades
-
-- **User**: Usuários do sistema
-- **DietPlan**: Planos de dieta com metas de macronutrientes
-- **MealTemplate**: Templates de refeições (café, almoço, jantar, etc.)
-- **Food**: Alimentos com informações nutricionais por 100g
-- **FoodLog**: Registros de consumo de alimentos
-
-## 🚀 Como Executar
-
-### Pré-requisitos
-
-- Java 25
-- PostgreSQL 16
-- Maven
-
-### Configuração
-
-1. Clone o repositório
 ```bash
-git clone https://github.com/seu-usuario/spydiet-backend.git
-cd spydiet-backend
-```
-
-2. Configure o banco de dados no `application.properties`:
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/spydiet_db
-spring.datasource.username=seu_usuario
-spring.datasource.password=sua_senha
-```
-
-3. Execute a aplicação:
-```bash
+# configure src/main/resources/application.properties with your PostgreSQL connection
 mvn spring-boot:run
 ```
 
-A aplicação estará rodando em `http://localhost:8080`
+On start it seeds test data and prints repository query results to the console (see
+`TestDataRunner`). There is no HTTP endpoint to hit yet.
 
-## 📁 Estrutura do Projeto
-```
-src/main/java/com/spydiet/
-├── config/          # Configurações 
-├── model/           # Entidades JPA
-├── repository/      # Repositories Spring Data JPA
-├── service/         # Lógica de negócio 
-└── controller/      # Endpoints REST 
-```
+## Limitations
 
+- No REST controllers or service layer — the "backend" is a data model and repositories so far,
+  not a callable API.
+- No authentication.
+- `TestDataRunner` writes to the database on every boot; it should be removed or gated behind a
+  profile before this becomes a real service.
 
-## 📝 Licença
-
-Este projeto está sob a licença MIT.
-
-## 👨‍💻 Autor
-
-[Lima](https://github.com/GabrielLimaSC)
+<!-- TODO GABRIEL: is the controller/service layer in progress, or is this on hold? Worth updating
+this README once there's an actual API surface. -->
